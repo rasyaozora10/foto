@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIVIA STUDIOS | Photography Studio</title>
+  <meta name="description" content="Photography for individuals, couples, families, graduates, and brands who appreciate authentic storytelling and timeless imagery. Based in Pangkalan Bun, Kalimantan Tengah.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#FAF8F5',
+            surface: '#F3EEE8',
+            'primary-text': '#1A1A1A',
+            'secondary-text': '#666666',
+            accent: '#A08C7D',
+            border: 'rgba(0,0,0,0.08)',
+          },
+          fontFamily: {
+            heading: ['Cormorant Garamond', 'serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background-color: #FAF8F5; 
+      color: #1A1A1A;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    ::selection { background-color: rgba(160, 140, 125, 0.2); }
+    .editorial-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+    .editorial-body {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background-color: #1A1A1A;
+      color: #FAF8F5;
+      transition: all 0.5s ease;
+    }
+    .btn-primary:hover {
+      background-color: #A08C7D;
+      letter-spacing: 0.2em;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 2rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(26,26,26,0.2);
+      color: #1A1A1A;
+      transition: all 0.5s ease;
+    }
+    .btn-outline:hover {
+      border-color: #A08C7D;
+      color: #A08C7D;
+      letter-spacing: 0.2em;
+    }
+    .section-padding {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+    @media (min-width: 640px) { .section-padding { padding-left: 2rem; padding-right: 2rem; } }
+    @media (min-width: 1024px) { .section-padding { padding-left: 4rem; padding-right: 4rem; } }
+    @media (min-width: 1280px) { .section-padding { padding-left: 6rem; padding-right: 6rem; } }
+    @media (min-width: 1536px) { .section-padding { padding-left: 8rem; padding-right: 8rem; } }
+    .image-hover { overflow: hidden; }
+    .image-hover img { transition: transform 0.7s ease; }
+    .image-hover:hover img { transform: scale(1.05); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+    .scroll-indicator { animation: scrollBounce 2s ease-in-out infinite; }
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-8 bg-transparent">
+    <div class="section-padding flex items-center justify-between">
+      <a href="#" class="font-heading text-2xl font-medium tracking-[0.15em] text-primary-text" style="font-family: 'Cormorant Garamond', serif;">
+        LIVIA STUDIOS
+      </a>
+      <nav class="hidden md:flex items-center gap-10">
+        <a href="#portfolio" class="font-body text-xs tracking-[0.15em] uppercase text-secondary-text hover:text-primary-text transition-colors duration-300">Portfolio</a>
+        <a href="#about" class="font-body text-xs tracking-[0.15em] uppercase text-secondary-text hover:text-primary-text transition-colors duration-300">About</a>
+        <a href="#services" class="font-body text-xs tracking-[0.15em] uppercase text-secondary-text hover:text-primary-text transition-colors duration-300">Services</a>
+        <a href="#gallery" class="font-body text-xs tracking-[0.15em] uppercase text-secondary-text hover:text-primary-text transition-colors duration-300">Gallery</a>
+        <a href="#contact" class="font-body text-xs tracking-[0.15em] uppercase text-secondary-text hover:text-primary-text transition-colors duration-300">Contact</a>
+      </nav>
+      <button id="menuBtn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu">
+        <span class="w-6 h-px bg-primary-text transition-all duration-300" id="line1"></span>
+        <span class="w-6 h-px bg-primary-text transition-all duration-300" id="line2"></span>
+        <span class="w-6 h-px bg-primary-text transition-all duration-300" id="line3"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-background flex flex-col items-center justify-center gap-8">
+    <a href="#portfolio" class="mobile-link font-heading text-3xl font-light tracking-[0.05em] text-primary-text hover:text-accent transition-colors" style="font-family: 'Cormorant Garamond', serif;">Portfolio</a>
+    <a href="#about" class="mobile-link font-heading text-3xl font-light tracking-[0.05em] text-primary-text hover:text-accent transition-colors" style="font-family: 'Cormorant Garamond', serif;">About</a>
+    <a href="#services" class="mobile-link font-heading text-3xl font-light tracking-[0.05em] text-primary-text hover:text-accent transition-colors" style="font-family: 'Cormorant Garamond', serif;">Services</a>
+    <a href="#gallery" class="mobile-link font-heading text-3xl font-light tracking-[0.05em] text-primary-text hover:text-accent transition-colors" style="font-family: 'Cormorant Garamond', serif;">Gallery</a>
+    <a href="#contact" class="mobile-link font-heading text-3xl font-light tracking-[0.05em] text-primary-text hover:text-accent transition-colors" style="font-family: 'Cormorant Garamond', serif;">Contact</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center section-padding pt-32 pb-20 lg:pt-40 lg:pb-32">
+    <div class="w-full max-w-[1600px] mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div class="order-2 lg:order-1 reveal">
+          <span class="font-body text-[11px] tracking-[0.3em] uppercase text-accent mb-8 block">LIVIA STUDIOS</span>
+          <h1 class="editorial-heading text-5xl sm:text-6xl lg:text-7xl xl:text-8xl text-primary-text mb-8" style="font-family: 'Cormorant Garamond', serif;">
+            Capturing Moments,<br><span class="italic font-light">Creating Memories.</span>
+          </h1>
+          <p class="editorial-body text-base lg:text-lg text-secondary-text max-w-lg mb-12" style="line-height: 1.8;">
+            Photography for individuals, couples, families, graduates, and brands who appreciate authentic storytelling and timeless imagery.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#portfolio" class="btn-primary">View Portfolio</a>
+            <a href="#contact" class="btn-outline">Book Session</a>
+          </div>
+        </div>
+        <div class="order-1 lg:order-2 reveal" style="transition-delay: 0.2s;">
+          <div class="relative aspect-[3/4] lg:aspect-[4/5] overflow-hidden">
+            <img src="images/photo3.jpg" alt="Couple photography session - LIVIA STUDIOS" class="w-full h-full object-cover" style="transition: transform 0.7s ease;">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-3">
+      <span class="font-body text-[10px] tracking-[0.3em] uppercase text-secondary-text">Scroll</span>
+      <div class="w-px h-8 bg-accent/40 scroll-indicator"></div>
+    </div>
+  </section>
+
+  <!-- Portfolio Preview -->
+  <section id="portfolio" class="section-padding py-24 lg:py-40">
+    <div class="max-w-[1600px] mx-auto">
+      <div class="mb-20 lg:mb-32 reveal">
+        <span class="font-body text-[11px] tracking-[0.3em] uppercase text-accent mb-4 block">Selected Works</span>
+        <h2 class="editorial-heading text-4xl sm:text-5xl lg:text-6xl text-primary-text" style="font-family: 'Cormorant Garamond', serif;">Portfolio</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+        <div class="lg:col-span-7 reveal">
+          <div class="image-hover relative aspect-[3/4] lg:aspect-[4/5]">
+            <img src="images/photo1.jpg" alt="Traditional couple session - LIVIA STUDIOS" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="lg:col-span-5 flex flex-col gap-6 lg:gap-8 lg:pt-24">
+          <div class="reveal" style="transition-delay: 0.2s;">
+            <div class="image-hover relative aspect-[4/5]">
+              <img src="images/photo2.jpg" alt="Couple portrait session - LIVIA STUDIOS" class="w-full h-full object-cover">
+            </div>
+          </div>
+          <div class="reveal" style="transition-delay: 0.4s;">
+            <div class="image-hover relative aspect-[4/5]">
+              <img src="images/photo4.jpg" alt="Beach couple session - LIVIA STUDIOS" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-16 lg:mt-24 flex justify-between items-end reveal">
+        <p class="font-body text-sm text-secondary-text max-w-md" style="line-height: 1.8;">
+          Every session tells a unique story. We believe in capturing the genuine emotions and connections that make your moments truly special.
+        </p>
+        <a href="#gallery" class="hidden lg:inline-flex font-body text-xs tracking-[0.15em] uppercase text-accent hover:text-primary-text transition-colors">View Full Gallery →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section-padding py-24 lg:py-40 bg-surface">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+        <div class="reveal">
+          <span class="font-body text-[11px] tracking-[0.3em] uppercase text-accent mb-6 block">About Us</span>
+          <h2 class="editorial-heading text-4xl sm:text-5xl lg:text-6xl text-primary-text mb-10" style="font-family: 'Cormorant Garamond', serif;">
+            Photography That<br><span class="italic">Feels Personal.</span>
+          </h2>
+          <div class="space-y-6 editorial-body text-base text-secondary-text" style="line-height: 1.9;">
+            <p>We are not just photographers — we are storytellers who happen to use a camera. At LIVIA STUDIOS, every click of the shutter is driven by a genuine desire to preserve the fleeting beauty of human connection.</p>
+            <p>Based in the heart of Pangkalan Bun, we have spent years refining our craft to create images that feel effortless yet deeply intentional. Whether it is the nervous excitement of a graduation, the quiet intimacy between two people in love, or the warmth of a family gathered together — we see the poetry in these moments.</p>
+            <p>Our approach is simple: we listen, we observe, and we create. No forced poses. No artificial backdrops. Just you, as you are, in the light that makes you look most like yourself.</p>
+          </div>
+        </div>
+        <div class="reveal" style="transition-delay: 0.2s;">
+          <div class="relative aspect-[4/5] bg-background p-8 lg:p-12">
+            <div class="absolute top-0 left-0 w-px h-full bg-border"></div>
+            <div class="absolute top-0 left-0 w-full h-px bg-border"></div>
+            <div class="h-full flex flex-col justify-between">
+              <div>
+                <span class="font-heading text-8xl lg:text-9xl font-light text-accent/20" style="font-family: 'Cormorant Garamond', serif;">"</span>
+                <p class="font-heading text-2xl lg:text-3xl font-light italic text-primary-text leading-[1.5] -mt-8" style="font-family: 'Cormorant Garamond', serif;">
+                  The best images are the ones that make you feel something you cannot quite name.
+                </p>
+              </div>
+              <div class="pt-8">
+                <p class="font-body text-xs tracking-[0.2em] uppercase text-secondary-text">LIVIA STUDIOS</p>
+                <p class="font-body text-xs tracking-[0.15em] uppercase text-accent mt-2">Est. 2019</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section-padding py-24 lg:py-40">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="mb-16 lg:mb-24 reveal">
+        <span class="font-body text-[11px] tracking-[0.3em] uppercase text-accent mb-4 block">What We Offer</span>
+        <h2 class="editorial-heading text-4xl sm:text-5xl lg:text-6xl text-primary-text" style="font-family: 'Cormorant Garamond', serif;">Services</h2>
+      </div>
+      <div>
+        <div class="service-item border-t border-border py-10 lg:py-14 cursor-pointer reveal">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-12">
+            <span class="font-body text-xs tracking-[0.2em] text-accent/60">01</span>
+            <div class="flex-1">
+              <h3 class="font-heading text-2xl lg:text-3xl font-light text-primary-text mb-4" style="font-family: 'Cormorant Garamond', serif;">Graduation Session</h3>
+              <p class="font-body text-sm text-secondary-text leading-[1.8] max-w-lg service-desc opacity-0 transition-opacity duration-500">Celebrate your achievement with portraits that capture the pride, joy, and anticipation of this milestone moment.</p>
+            </div>
+            <div class="hidden lg:flex items-center">
+              <span class="font-body text-xs tracking-[0.15em] uppercase text-secondary-text">Book →</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item border-t border-border py-10 lg:py-14 cursor-pointer reveal">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-12">
+            <span class="font-body text-xs tracking-[0.2em] text-accent/60">02</span>
+            <div class="flex-1">
+              <h3 class="font-heading text-2xl lg:text-3xl font-light text-primary-text mb-4" style="font-family: 'Cormorant Garamond', serif;">Personal Portrait</h3>
+              <p class="font-body text-sm text-secondary-text leading-[1.8] max-w-lg service-desc opacity-0 transition-opacity duration-500">A session designed around you — your personality, your story, your light. Authentic and unapologetically personal.</p>
+            </div>
+            <div class="hidden lg:flex items-center">
+              <span class="font-body text-xs tracking-[0.15em] uppercase text-secondary-text">Book →</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item border-t border-border py-10 lg:py-14 cursor-pointer reveal">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-12">
+            <span class="font-body text-xs tracking-[0.2em] text-accent/60">03</span>
+            <div class="flex-1">
+              <h3 class="font-heading text-2xl lg:text-3xl font-light text-primary-text mb-4" style="font-family: 'Cormorant Garamond', serif;">Couple Session</h3>
+              <p class="font-body text-sm text-secondary-text leading-[1.8] max-w-lg service-desc opacity-0 transition-opacity duration-500">Intimate portraits that honor the quiet magic between two people. For engagements, anniversaries, or simply because.</p>
+            </div>
+            <div class="hidden lg:flex items-center">
+              <span class="font-body text-xs tracking-[0.15em] uppercase text-secondary-text">Book →</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item border-t border-border py-10 lg:py-14 cursor-pointer reveal">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-12">
+            <span class="font-body text-xs tracking-[0.2em] text-accent/60">04</span>
+            <div class="flex-1">
+              <h3 class="font-heading text-2xl lg:text-3xl font-light text-primary-text mb-4" style="font-family: 'Cormorant Garamond', serif;">Family Session</h3>
+              <p class="font-body text-sm text-secondary-text leading-[1.8] max-w-lg service-desc opacity-0 transition-opacity duration-500">Timeless family portraits that freeze the love, laughter, and chaos of your unique bond in beautiful frames.</p>
+            </div>
+            <div class="hidden lg:flex items-center">
+              <span class="font-body text-xs tracking-[0.15em] uppercase text-secondary-text">Book →</span>
+            </div>
+          </div>
+        </div>
+        <div class="service-item border-t border-border border-b py-10 lg:py-14 cursor-pointer reveal">
+          <div class="flex flex-col lg:flex-row lg:items-start gap-6 lg:gap-12">
+            <span class="font-body text-xs tracking-[0.2em] text-accent/60">05</span>
+            <div class="flex-1">
+              <h3 class="font-heading text-2xl lg:text-3xl font-light text-primary-text mb-4" style="font-family: 'Cormorant Garamond', serif;">Brand Session</h3>
+              <p class="font-body text-sm text-secondary-text leading-[1.8] max-w-lg service-desc opacity-0 transition-opacity duration-500">Thoughtful imagery for entrepreneurs and creatives who want their brand to feel human, premium, and unmistakably theirs.</p>
+            </div>
+            <div class="hidden lg:flex items-center">
+              <span class="font-body text-xs tracking-[0.15em] uppercase text-secondary-text">Book →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Gallery -->
+  <section id="gallery" class="section-padding py-24 lg:py-40 bg-surface">
+    <div class="max-w-[1600px] mx-auto">
+      <div class="mb-16 lg:mb-24 text-center reveal">
+        <span class="font-body text-[11px] tracking-[0.3em] uppercase text-accent mb-4 block">Our Work</span>
+        <h2 class="editorial-heading text-4xl sm:text-5xl lg:text-6xl text-primary-text" style="font-family: 'Cormorant Garamond', serif;">Featured Gallery</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
+        <div class="lg:col-span-6 reveal">
+          <div class="image-hover relative aspect-[4/5] overflow-hidden">
+            <img src="images/photo1.jpg" alt="Traditional couple session" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="lg:col-span-6 reveal" style="transition-delay: 0.15s;">
+          <div class="image-hover relative aspect-[4/5] overflow-hidden">
+            <img src="images/photo2.jpg" alt="Couple portrait session" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="lg:col-span-8 reveal" style="transition-delay: 0.3s;">
+          <div class="image-hover relative aspect-[16/10] overflow-hidden">
+            <img src="images/photo3.jpg" alt="Picnic couple session" class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="lg:col-span-4 reveal" style="transition-delay: 0.45s;">
+          <div class="image-hover relative aspect-[3/4] overflow-hidden">
+            <img src="images/photo4.jpg" alt="Beach couple session" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section-padding py-24 lg:py-40">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="mb-16 lg:mb-24 reveal">
+        <span class="font-body text-[11px] tracking-[0.3em] uppercase text-accent mb-4 block">Kind Words</span>
+        <h2 class="editorial-heading text-4xl sm:text-5xl lg:text-6xl text-primary-text" style="font-family: 'Cormorant Garamond', serif;">Testimonials</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        <div class="border-t border-border pt-10 pb-6 reveal">
+          <div class="mb-8">
+            <span class="font-heading text-5xl text-accent/30" style="font-family: 'Cormorant Garamond', serif;">"</span>
+          </div>
+          <p class="font-body text-base lg:text-lg text-primary-text leading-[1.9] mb-10 font-light">LIVIA STUDIOS captured our graduation photos with such grace and authenticity. Every image feels like a page from a beautiful storybook. We could not be happier.</p>
+          <div class="flex flex-col gap-1">
+            <span class="font-body text-sm font-medium tracking-wide text-primary-text">Dewi & Rizal</span>
+            <span class="font-body text-xs tracking-[0.15em] uppercase text-accent">Graduation Session</span>
+          </div>
+        </div>
+        <div class="border-t border-border pt-10 pb-6 reveal" style="transition-delay: 0.15s;">
+          <div class="mb-8">
+            <span class="font-heading text-5xl text-accent/30" style="font-family: 'Cormorant Garamond', serif;">"</span>
+          </div>
+          <p class="font-body text-base lg:text-lg text-primary-text leading-[1.9] mb-10 font-light">The session was so relaxed and natural. We forgot the camera was even there. The photos turned out breathtaking — exactly the kind of timeless imagery we were hoping for.</p>
+          <div class="flex flex-col gap-1">
+            <span class="font-body text-sm font-medium tracking-wide text-primary-text">Sinta & Budi</span>
+            <span class="font-body text-xs tracking-[0.15em] uppercase text-accent">Couple Session</span>
+          </div>
+        </div>
+        <div class="border-t border-border pt-10 pb-6 reveal" style="transition-delay: 0.3s;">
+          <div class="mb-8">
+            <span class="font-heading text-5xl text-accent/30" style="font-family: 'Cormorant Garamond', serif;">"</span>
+          </div>
+          <p class="font-body text-base lg:text-lg text-primary-text leading-[1.9] mb-10 font-light">Working with LIVIA for our brand photography was a dream. They understood our vision immediately and translated it into images that feel both premium and deeply human.</p>
+          <div class="flex flex-col gap-1">
+            <span class="font-body text-sm font-medium tracking-wide text-primary-text">Arum</span>
+            <span class="font-body text-xs tracking-[0.15em] uppercase text-accent">Brand Session</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Process -->
+  <section class="section-padding py-24 lg:py-40 bg-surface">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="mb-16 lg:mb-24 text-center reveal">
+        <span class="font-body text-[11px] tracking-[0.3em] uppercase text-accent mb-4 block">How It Works</span>
+        <h2 class="editorial-heading text-4xl sm:text-5xl lg:text-6xl text-primary-text" style="font-family: 'Cormorant Garamond', serif;">Booking Process</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8">
+        <div class="relative flex flex-col items-center text-center reveal">
+          <div class="mb-8">
+            <span class="font-heading text-6xl lg:text-7xl font-light text-accent/20" style="font-family: 'Cormorant Garamond', serif;">01</span>
+          </div>
+          <h3 class="font-heading text-xl lg:text-2xl font-light text-primary-text mb-4" style="font-family: 'Cormorant Garamond', serif;">Choose Session</h3>
+          <p class="font-body text-sm text-secondary-text leading-[1.8] max-w-xs">Select the type of photography session that fits your story.</p>
+        </div>
+        <div class="relative flex flex-col items-center text-center reveal" style="transition-delay: 0.15s;">
+          <div class="mb-8">
+            <span class="font-heading text-6xl lg:text-7xl font-light text-accent/20" style="font-family: 'Cormorant Garamond', serif;">02</span>
+          </div>
+          <h3 class="font-heading text-xl lg:text-2xl font-light text-primary-text mb-4" style="font-family: 'Cormorant Garamond', serif;">Schedule Date</h3>
+          <p class="font-body text-sm text-secondary-text leading-[1.8] max-w-xs">Pick a date and time that works best for you.</p>
+        </div>
+        <div class="relative flex flex-col items-center text-center reveal" style="transition-delay: 0.3s;">
+          <div class="mb-8">
+            <span class="font-heading text-6xl lg:text-7xl font-light text-accent/20" style="font-family: 'Cormorant Garamond', serif;">03</span>
+          </div>
+          <h3 class="font-heading text-xl lg:text-2xl font-light text-primary-text mb-4" style="font-family: 'Cormorant Garamond', serif;">Photo Session</h3>
+          <p class="font-body text-sm text-secondary-text leading-[1.8] max-w-xs">Relax and enjoy the experience while we capture your moments.</p>
+        </div>
+        <div class="relative flex flex-col items-center text-center reveal" style="transition-delay: 0.45s;">
+          <div class="mb-8">
+            <span class="font-heading text-6xl lg:text-7xl font-light text-accent/20" style="font-family: 'Cormorant Garamond', serif;">04</span>
+          </div>
+          <h3 class="font-heading text-xl lg:text-2xl font-light text-primary-text mb-4" style="font-family: 'Cormorant Garamond', serif;">Receive Gallery</h3>
+          <p class="font-body text-sm text-secondary-text leading-[1.8] max-w-xs">Get your beautifully edited photos delivered digitally.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram -->
+  <section class="section-padding py-24 lg:py-40">
+    <div class="max-w-[1600px] mx-auto">
+      <div class="mb-16 lg:mb-24 text-center reveal">
+        <span class="font-body text-[11px] tracking-[0.3em] uppercase text-accent mb-4 block">Follow Along</span>
+        <h2 class="editorial-heading text-4xl sm:text-5xl lg:text-6xl text-primary-text mb-6" style="font-family: 'Cormorant Garamond', serif;">Instagram</h2>
+        <a href="https://instagram.com/liviastudios.co" target="_blank" rel="noopener noreferrer" class="font-body text-sm tracking-[0.1em] text-accent hover:text-primary-text transition-colors duration-300">@liviastudios.co</a>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-4 mb-12">
+        <a href="https://instagram.com/liviastudios.co" target="_blank" rel="noopener noreferrer" class="image-hover relative aspect-square overflow-hidden group reveal">
+          <img src="images/photo1.jpg" alt="Instagram post 1" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-primary-text/0 group-hover:bg-primary-text/20 transition-all duration-500 flex items-center justify-center">
+            <span class="font-body text-xs tracking-[0.2em] uppercase text-background opacity-0 group-hover:opacity-100 transition-opacity duration-500">View</span>
+          </div>
+        </a>
+        <a href="https://instagram.com/liviastudios.co" target="_blank" rel="noopener noreferrer" class="image-hover relative aspect-square overflow-hidden group reveal" style="transition-delay: 0.1s;">
+          <img src="images/photo2.jpg" alt="Instagram post 2" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-primary-text/0 group-hover:bg-primary-text/20 transition-all duration-500 flex items-center justify-center">
+            <span class="font-body text-xs tracking-[0.2em] uppercase text-background opacity-0 group-hover:opacity-100 transition-opacity duration-500">View</span>
+          </div>
+        </a>
+        <a href="https://instagram.com/liviastudios.co" target="_blank" rel="noopener noreferrer" class="image-hover relative aspect-square overflow-hidden group reveal" style="transition-delay: 0.2s;">
+          <img src="images/photo3.jpg" alt="Instagram post 3" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-primary-text/0 group-hover:bg-primary-text/20 transition-all duration-500 flex items-center justify-center">
+            <span class="font-body text-xs tracking-[0.2em] uppercase text-background opacity-0 group-hover:opacity-100 transition-opacity duration-500">View</span>
+          </div>
+        </a>
+        <a href="https://instagram.com/liviastudios.co" target="_blank" rel="noopener noreferrer" class="image-hover relative aspect-square overflow-hidden group reveal" style="transition-delay: 0.3s;">
+          <img src="images/photo4.jpg" alt="Instagram post 4" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-primary-text/0 group-hover:bg-primary-text/20 transition-all duration-500 flex items-center justify-center">
+            <span class="font-body text-xs tracking-[0.2em] uppercase text-background opacity-0 group-hover:opacity-100 transition-opacity duration-500">View</span>
+          </div>
+        </a>
+      </div>
+      <div class="text-center reveal" style="transition-delay: 0.4s;">
+        <a href="https://instagram.com/liviastudios.co" target="_blank" rel="noopener noreferrer" class="btn-outline">Follow Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section id="contact" class="section-padding py-32 lg:py-48 bg-surface">
+    <div class="max-w-[900px] mx-auto text-center">
+      <div class="reveal">
+        <span class="font-body text-[11px] tracking-[0.3em] uppercase text-accent mb-8 block">Get In Touch</span>
+        <h2 class="editorial-heading text-4xl sm:text-5xl lg:text-7xl text-primary-text mb-8" style="font-family: 'Cormorant Garamond', serif;">
+          Ready To Create<br><span class="italic">Something Beautiful?</span>
+        </h2>
+        <p class="font-body text-base lg:text-lg text-secondary-text leading-[1.9] max-w-xl mx-auto mb-14">
+          Let's capture meaningful moments that you'll treasure for years. Every great story deserves to be remembered beautifully.
+        </p>
+        <a href="https://wa.me/6282250750673" target="_blank" rel="noopener noreferrer" class="btn-primary">Book Your Session</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="section-padding py-16 lg:py-24 border-t border-border">
+    <div class="max-w-[1400px] mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-20 mb-16">
+        <div class="reveal">
+          <h3 class="font-heading text-2xl font-medium tracking-[0.15em] text-primary-text mb-4" style="font-family: 'Cormorant Garamond', serif;">LIVIA STUDIOS</h3>
+          <p class="font-body text-sm text-secondary-text leading-[1.8]">Photography Studio</p>
+        </div>
+        <div class="reveal" style="transition-delay: 0.1s;">
+          <h4 class="font-body text-xs tracking-[0.2em] uppercase text-accent mb-4">Location</h4>
+          <p class="font-body text-sm text-secondary-text leading-[1.8]">
+            Jl. Matnor Gg. Damai No.RT/RW 014/004<br>
+            Baru, Arut Selatan<br>
+            Kotawaringin Barat<br>
+            Kalimantan Tengah
+          </p>
+        </div>
+        <div class="reveal" style="transition-delay: 0.2s;">
+          <h4 class="font-body text-xs tracking-[0.2em] uppercase text-accent mb-4">Contact</h4>
+          <div class="space-y-3">
+            <a href="https://wa.me/6282250750673" target="_blank" rel="noopener noreferrer" class="block font-body text-sm text-secondary-text hover:text-primary-text transition-colors">0822-5075-0673</a>
+            <a href="https://instagram.com/liviastudios.co" target="_blank" rel="noopener noreferrer" class="block font-body text-sm text-secondary-text hover:text-primary-text transition-colors">@liviastudios.co</a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-border flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="font-body text-xs text-secondary-text/60 tracking-wide">© 2025 LIVIA STUDIOS. All rights reserved.</p>
+        <p class="font-body text-xs text-secondary-text/60 tracking-wide">Crafted with care in Pangkalan Bun</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll Reveal Animation
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '-80px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      if (currentScroll > 50) {
+        navbar.classList.add('bg-background/90', 'backdrop-blur-md', 'py-5');
+        navbar.classList.remove('bg-transparent', 'py-8');
+      } else {
+        navbar.classList.remove('bg-background/90', 'backdrop-blur-md', 'py-5');
+        navbar.classList.add('bg-transparent', 'py-8');
+      }
+      lastScroll = currentScroll;
+    });
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const line1 = document.getElementById('line1');
+    const line2 = document.getElementById('line2');
+    const line3 = document.getElementById('line3');
+    let menuOpen = false;
+
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        mobileMenu.classList.add('open');
+        line1.style.transform = 'rotate(45deg) translateY(3.5px)';
+        line2.style.opacity = '0';
+        line3.style.transform = 'rotate(-45deg) translateY(-3.5px)';
+        document.body.style.overflow = 'hidden';
+      } else {
+        mobileMenu.classList.remove('open');
+        line1.style.transform = '';
+        line2.style.opacity = '1';
+        line3.style.transform = '';
+        document.body.style.overflow = '';
+      }
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+        line1.style.transform = '';
+        line2.style.opacity = '1';
+        line3.style.transform = '';
+        document.body.style.overflow = '';
+      });
+    });
+
+    // Service hover effect
+    document.querySelectorAll('.service-item').forEach(item => {
+      item.addEventListener('mouseenter', () => {
+        const desc = item.querySelector('.service-desc');
+        if (desc) desc.style.opacity = '1';
+        item.querySelector('h3').style.color = '#A08C7D';
+        item.querySelectorAll('span')[0].style.color = '#A08C7D';
+      });
+      item.addEventListener('mouseleave', () => {
+        const desc = item.querySelector('.service-desc');
+        if (desc) desc.style.opacity = '0';
+        item.querySelector('h3').style.color = '#1A1A1A';
+        item.querySelectorAll('span')[0].style.color = 'rgba(160, 140, 125, 0.6)';
+      });
+    });
+  </script>
+</body>
+</html>
